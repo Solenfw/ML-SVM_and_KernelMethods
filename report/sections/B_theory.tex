@@ -161,10 +161,11 @@ bài toán gốc của SVM lề mềm là
 \begin{theorem}\label{thm:B2-dual}
 Bài toán đối ngẫu của \eqref{eq:B2-primal} là
 \begin{equation}\label{eq:B2-dual}
-  \max_{\valpha} \; \Dual(\valpha) = \sum_{i=1}^n \alpha_i
-  - \frac{1}{2}\sum_{i,j=1}^n \alpha_i\alpha_j y_i y_j k(\vx_i, \vx_j)
-  \quad \text{với ràng buộc} \quad
-  0 \le \alpha_i \le C, \;\; \sum_{i=1}^n \alpha_i y_i = 0,
+\begin{aligned}
+  \max_{\valpha} \; \Dual(\valpha) &= \sum_{i=1}^n \alpha_i
+  - \frac{1}{2}\sum_{i,j=1}^n \alpha_i\alpha_j y_i y_j k(\vx_i, \vx_j) \\
+  \text{với ràng buộc} \quad & 0 \le \alpha_i \le C, \;\; \sum_{i=1}^n \alpha_i y_i = 0,
+\end{aligned}
 \end{equation}
 và tại nghiệm $\vw^\star = \sum_i \alpha_i^\star y_i \phi(\vx_i)$, tức
 $f(\vx) = \sum_i \alpha_i^\star y_i k(\vx_i, \vx) + b^\star$.
@@ -325,11 +326,12 @@ $V$ hữu hạn chiều nên là không gian con đóng của $\Hk$, và theo đ
 $f \in \Hk$ viết được duy nhất dưới dạng $f = f_\parallel + f_\perp$ với $f_\parallel \in V$ và
 $f_\perp \perp V$.
 
-\emph{Bước 2 (giá trị tại dữ liệu chỉ phụ thuộc $f_\parallel$).} Với mỗi $j$, vì
-$k(\vx_j, \cdot) \in V$ nên $\Hinner{f_\perp}{k(\vx_j, \cdot)} = 0$, do đó
+\emph{Bước 2 (giá trị tại dữ liệu chỉ phụ thuộc $f_\parallel$).} Với mỗi $j$, hàm $k(\vx_j, \cdot)$
+thuộc $V$ còn $f_\perp$ trực giao với $V$, do đó
 \[
   f(\vx_j) = \Hinner{f_\parallel + f_\perp}{k(\vx_j, \cdot)}
-  = \Hinner{f_\parallel}{k(\vx_j, \cdot)} = f_\parallel(\vx_j).
+  = \Hinner{f_\parallel}{k(\vx_j, \cdot)} + \underbrace{\Hinner{f_\perp}{k(\vx_j, \cdot)}}_{=\,0}
+  = f_\parallel(\vx_j).
 \]
 Vậy số hạng mất mát $c(\cdots)$ của $f$ và của $f_\parallel$ bằng nhau.
 

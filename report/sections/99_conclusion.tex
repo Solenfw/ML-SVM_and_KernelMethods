@@ -1,7 +1,7 @@
 % =====================================================================
 %  Kết luận (P1)
-%  Đã viết: Phần B, C1–C4. Chờ số liệu cuối của P2 (A, C5) và P3 (D)
-%  để điền các chỗ \todo.
+%  Số liệu Phần A, C5 lấy từ A_implementation.tex / C_exercises.tex (P2),
+%  Phần D lấy từ D_application.tex (P3). Sửa số ở đó thì cập nhật lại ở đây.
 % =====================================================================
 \section{Kết luận}\label{sec:conclusion}
 
@@ -17,8 +17,13 @@ giới hạn và hàm mũ của hàm nhân xác định dương vẫn xác đị
 Gauss; và tỉ lệ vector hỗ trợ chặn trên sai số bỏ-một. Trong quá trình chứng minh, hai giả thiết ngầm
 của đề bài được nêu rõ: mỗi lớp có ít nhất một mẫu (B1, B6) và giá trị tối ưu hữu hạn (B4).
 
-\paragraph{Cài đặt (Phần A).} \todo{P2: tóm tắt 2--3 câu kết quả của A1--A4: SMO, DCD, KRR, đa lớp,
-Platt scaling; mức sai lệch so với LIBSVM (hàm mục tiêu đối ngẫu, tập vector hỗ trợ, dự đoán).}
+\paragraph{Cài đặt (Phần A).} Thư viện \texttt{svmlib} cài đặt từ đầu SMO với chiến lược chọn cặp vi
+phạm KKT lớn nhất, hạ tọa độ đối ngẫu có thu gọn tập hoạt động cho SVM tuyến tính, hồi quy Ridge hàm nhân
+giải bằng phân rã Cholesky, mở rộng đa lớp OvO/OvR và Platt scaling với ghép cặp xác suất. Bộ $48$ ca
+kiểm thử đối chiếu với LIBSVM đều đạt: trên $36$ cấu hình nhị phân, sai lệch tương đối của hàm mục tiêu
+đối ngẫu không quá $7{,}69 \times 10^{-12}$, $\abs{\Delta b} \le 4{,}96 \times 10^{-6}$, tập vector hỗ trợ
+trùng hoàn toàn và dự đoán khớp $100\%$. Platt scaling giảm Brier score trên moons từ $0{,}0789$ xuống
+$0{,}0514$.
 
 \paragraph{Bài tập và thực nghiệm (Phần C).} Lời giải tay của C1 ($\vw = (1, 1)$, $b = -1$,
 $\valpha = (\frac12, \frac12, 1)$, độ rộng lề $\sqrt2$) và C2 (siêu phẳng tách XOR trong không gian
@@ -27,11 +32,19 @@ nhóm và LIBSVM tìm lại chính xác. Khảo sát $C$ và $\gamma$ (C4) bằn
 số kiểm tra $7{,}0 \pm 1{,}1\%$ trên moons và $1{,}9 \pm 1{,}0\%$ trên breast cancer. Thực nghiệm xác
 nhận các dự đoán của lý thuyết: khi $C$ tăng, độ rộng lề và số vector hỗ trợ đều không tăng với mọi
 $\gamma$; $\gamma$ quá lớn dẫn tới ma trận Gram gần đơn vị và mô hình chỉ ghi nhớ dữ liệu huấn luyện;
-và cận $\text{LOO} \le \nsv/n$ đúng ở cả $62$ cấu hình đã thử. \todo{P2: 1--2 câu kết quả C5
-(thời gian SMO so với DCD khi $n$ tăng).}
+và cận $\text{LOO} \le \nsv/n$ đúng ở cả $62$ cấu hình đã thử. Với hàm nhân tuyến tính (C5), thời
+gian huấn luyện của SMO tăng từ $0{,}93$ s lên $27{,}6$ s khi $n$ tăng từ $10^3$ lên $10^4$ và vượt giới
+hạn $300$ s từ $n = 3 \cdot 10^4$, trong khi hạ tọa độ đối ngẫu xử lý $n = 10^5$ trong khoảng $1{,}1$ s.
 
-\paragraph{Ứng dụng (Phần D).} \todo{P3: tóm tắt 2--3 câu: dữ liệu thu thập được, mô hình tốt nhất
-và sai số khi chia theo phiên chụp, độ bền khi đổi thiết bị, khả năng dùng để kiểm tra nhãn gạo đặc sản.}
+\paragraph{Ứng dụng (Phần D).} Tập dữ liệu gồm $7.871$ hạt của $5$ giống (Bắc Hương, Tám Hải Hậu,
+Nếp, ST21, ST25) qua $3$ phiên chụp, mỗi hạt mô tả bằng $37$ đặc trưng hình thái, màu sắc và kết cấu.
+Khi đánh giá chéo theo phiên chụp, SVM tuyến tính của \texttt{svmlib} cho kết quả tốt nhất (độ chính xác
+$74{,}6 \pm 1{,}8\%$, Macro-F1 $74{,}2\%$), trên hồi quy logistic ($73{,}9\%$), SVM đa thức và Gauss
+($72{,}0\%$ và $71{,}5\%$) và k-NN ($62{,}9\%$); bỏ bất kỳ nhóm đặc trưng nào cũng làm giảm độ chính
+xác. Lỗi tập trung ở hai cặp giống gần nhau (Bắc Hương với Tám Hải Hậu, ST21 với ST25), trong khi Nếp
+được nhận đúng $98{,}1\%$. Với ngưỡng xác suất Platt $0{,}8$, độ chính xác trên các hạt được giữ lại tăng
+lên $89{,}1\%$ (giữ $50{,}3\%$ số hạt). Kết hợp từ chối các hạt mơ hồ với biểu quyết trên nhiều hạt của
+cùng một bao là hướng khả thi để hỗ trợ kiểm tra nhãn gạo đặc sản.
 
 \paragraph{Hạn chế.}
 \begin{itemize}
@@ -41,8 +54,11 @@ và sai số khi chia theo phiên chụp, độ bền khi đổi thiết bị, k
         chéo chỉ khoảng $17\%$.
   \item Khảo sát C4 dùng hai bộ dữ liệu chuẩn và lưới thô ($6 \times 5$ giá trị); chưa chạy trên đặc
         trưng hạt gạo của Phần D.
-  \item \todo{P2, P3: hạn chế của phần mình (ví dụ: giới hạn thời gian ở C5, kích thước và độ đa dạng
-        của dữ liệu gạo).}
+  \item Thí nghiệm C5 dùng giới hạn $300$ s cho SMO và tối đa $1.000$ epoch cho hạ tọa độ đối ngẫu, nên
+        chưa có số đo SMO ở $n \ge 3 \cdot 10^4$.
+  \item Độ chính xác cấp hạt của bài toán gạo dừng ở khoảng $75\%$ vì các giống cùng nhóm rất giống nhau
+        về hình thái và màu sắc. Dữ liệu không ghi nhận thiết bị chụp, nên độ bền khi đổi thiết bị chưa
+        được đánh giá.
 \end{itemize}
 
 \paragraph{Hướng phát triển.}
@@ -51,5 +67,8 @@ và sai số khi chia theo phiên chụp, độ bền khi đổi thiết bị, k
         span hoặc cận bán kính--lề, để dùng trực tiếp cho việc chọn siêu tham số.
   \item Lặp lại khảo sát C4 trên đặc trưng hạt gạo để xem vùng $(C, \gamma)$ tốt có ổn định giữa các
         phiên chụp và thiết bị hay không.
-  \item \todo{P2, P3: hướng phát triển cho phần cài đặt và ứng dụng.}
+  \item Dùng chiến lược chọn cặp bậc hai \citep{fan2005working} và bộ nhớ đệm cột hàm nhân để giảm số
+        vòng lặp của SMO trên dữ liệu lớn.
+  \item Thu thập thêm ảnh trên nhiều thiết bị để đánh giá độ bền khi đổi thiết bị, và chuyển từ phân loại
+        cấp hạt sang kiểm định cấp lô bằng biểu quyết trên nhiều hạt.
 \end{itemize}

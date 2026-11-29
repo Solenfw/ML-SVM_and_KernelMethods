@@ -1,4 +1,4 @@
-\section{Ứng dụng thực tế: Phân loại 5 giống gạo Việt Nam}
+\section{Ứng dụng thực tế: Phân loại 5 giống gạo Việt Nam}\label{sec:app}
 
 \subsection{Thu thập dữ liệu và tiền xử lý}
 Tập dữ liệu gồm 5 giống gạo phổ biến tại Việt Nam: Bắc Hương (\texttt{BacHuong}), Tám Hải Hậu (\texttt{HaiHau}), Nếp (\texttt{Nep}), \texttt{ST21} và \texttt{ST25}. Ảnh được chụp trên nền đen mờ kèm thước chia milimét (tỉ lệ hiệu chuẩn $1/13 \approx 0{,}076923\text{ mm/pixel}$) qua 3 phiên chụp độc lập (\texttt{s1}, \texttt{s2}, \texttt{s3}) nhằm kiểm soát sự biến thiên ánh sáng.
@@ -31,6 +31,7 @@ Các mô hình SVM được huấn luyện hoàn toàn bằng thư viện tự c
     \centering
     \caption{So sánh hiệu năng các mô hình trên đánh giá chéo theo phiên (LOGO CV).}
     \label{tab:rice_models}
+    \resizebox{\linewidth}{!}{%
     \begin{tabular}{lcc}
         \hline
         \textbf{Mô hình} & \textbf{Accuracy (Mean $\pm$ Std)} & \textbf{Macro-F1 (Mean $\pm$ Std)} \\
@@ -41,7 +42,7 @@ Các mô hình SVM được huấn luyện hoàn toàn bằng thư viện tự c
         SVM RBF (\texttt{svmlib} SMO) & $0{,}7148 \pm 0{,}0117$ & $0{,}7039 \pm 0{,}0100$ \\
         $k$-NN ($k \in \{1,3,\dots,21\}$) & $0{,}6288 \pm 0{,}0082$ & $0{,}6141 \pm 0{,}0059$ \\
         \hline
-    \end{tabular}
+    \end{tabular}}
 \end{table}
 
 \textbf{SVM Linear (\texttt{svmlib})} đạt kết quả cao nhất ($74{,}64\%$ Accuracy, $74{,}23\%$ Macro-F1) và ổn định hơn Logistic Regression ($\pm 0{,}0180$ so với $\pm 0{,}0226$). Khi đánh giá sang phiên chụp mới có sai lệch nhẹ về ánh sáng, mô hình biên rộng tuyến tính tổng quát hóa tốt hơn các kernel phi tuyến (Polynomial, RBF) và vượt xa $k$-NN ($62{,}88\%$).
@@ -74,6 +75,7 @@ Kết quả Ablation khẳng định cả 3 nhóm đặc trưng đều bổ tr�
     \centering
     \caption{Độ chính xác và tỉ lệ bao phủ theo ngưỡng xác suất Platt (\texttt{SVM\_Linear}).}
     \label{tab:rice_platt}
+    \resizebox{\linewidth}{!}{%
     \begin{tabular}{cccc}
         \hline
         \textbf{Ngưỡng tin cậy} & \textbf{Tỉ lệ giữ lại (Coverage)} & \textbf{Độ chính xác (Accuracy)} & \textbf{Số hạt giữ lại} \\
@@ -84,7 +86,7 @@ Kết quả Ablation khẳng định cả 3 nhóm đặc trưng đều bổ tr�
         $0{,}7$ & $63{,}68\%$  & $85{,}93\%$ & 5.012 \\
         $0{,}8$ & $50{,}32\%$  & $89{,}09\%$ & 3.961 \\
         \hline
-    \end{tabular}
+    \end{tabular}}
 \end{table}
 
 \begin{figure}[htbp]
