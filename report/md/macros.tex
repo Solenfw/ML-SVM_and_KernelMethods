@@ -1,0 +1,13 @@
+% Chỉ dùng khi chuyển sang Markdown (pandoc đọc file này trước main.tex).
+% \resizebox: bỏ qua phần co giãn, giữ nguyên nội dung (pandoc sẽ bỏ cả bảng nếu không có dòng này).
+\renewcommand{\resizebox}[3]{#3}
+% pandoc không hiểu algpseudocode, nên định nghĩa lại các lệnh thành ngắt dòng + từ khóa.
+\newcommand{\Require}{\\\textbf{Đầu vào:} }
+\newcommand{\Ensure}{\\\textbf{Đầu ra:} }
+\newcommand{\State}{\\}
+\newcommand{\For}[1]{\\\textbf{for} #1 \textbf{do}}
+\newcommand{\EndFor}{\\\textbf{end for}}
+\newcommand{\If}[1]{\\\textbf{if} #1 \textbf{then}}
+\newcommand{\Else}{\\\textbf{else}}
+\newcommand{\EndIf}{\\\textbf{end if}}
+\newcommand{\Comment}[1]{\quad ▷ #1}
